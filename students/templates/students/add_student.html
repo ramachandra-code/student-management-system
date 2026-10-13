@@ -1,0 +1,76 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student | Student Management System</title>
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Add New Student</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- General Form Errors -->
+        {% if form.non_field_errors %}
+            <div class="error-box">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Student Form Fields -->
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                <!-- Field Validation Errors -->
+                {% for error in field.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <!-- Save Button -->
+        <button type="submit">
+            Save Student
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Back to Student List -->
+    <a href="{% url 'student_list' %}">
+        View All Students
+    </a>
+
+</body>
+</html>
+```

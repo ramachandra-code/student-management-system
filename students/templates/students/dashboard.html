@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Student Dashboard</h2>
+
+    <!-- Success Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Main Statistics -->
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Departments</h3>
+            <p>{{ total_departments }}</p>
+        </div>
+
+    </div>
+
+    <!-- Department Statistics -->
+    <h2>Department-wise Student Statistics</h2>
+
+    <div class="dashboard-container">
+
+        {% for dept in department_stats %}
+
+            <div class="dashboard-card">
+                <h3>{{ dept.department }}</h3>
+                <p>{{ dept.total }} Students</p>
+            </div>
+
+        {% empty %}
+
+            <p>No student records available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Year Statistics -->
+    <h2>Year-wise Student Statistics</h2>
+
+    <div class="dashboard-container">
+
+        {% for item in year_stats %}
+
+            <div class="dashboard-card">
+                <h3>Year {{ item.year }}</h3>
+                <p>{{ item.total }} Students</p>
+            </div>
+
+        {% empty %}
+
+            <p>No student records available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <!-- Navigation Buttons -->
+    <div class="dashboard-navigation">
+
+        <a href="{% url 'student_list' %}">
+            <button type="button">View All Students</button>
+        </a>
+
+        <a href="{% url 'add_student' %}">
+            <button type="button">Add New Student</button>
+        </a>
+
+        <!-- Logout Button -->
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

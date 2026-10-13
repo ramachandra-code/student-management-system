@@ -1,0 +1,184 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <h1>Student Management System</h1>
+
+    <!-- Dashboard Navigation -->
+    <a href="{% url 'dashboard' %}">
+        <button type="button">Dashboard</button>
+    </a>
+
+    <h2>All Student Records</h2>
+
+    <!-- Add Student Button -->
+    <a href="{% url 'add_student' %}">
+        <button type="button">Add New Student</button>
+    </a>
+
+    <br><br>
+
+    <!-- Search and Filter Form -->
+    <form method="GET" action="{% url 'student_list' %}">
+
+        <!-- Search by Name or Roll Number -->
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by name or roll number"
+            value="{{ query }}"
+        >
+
+        <!-- Department Filter -->
+        <select name="department">
+            <option value="">All Departments</option>
+
+            {% for dept in departments %}
+                <option value="{{ dept }}"
+                    {% if selected_department == dept %}selected{% endif %}>
+                    {{ dept }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- Year Filter -->
+        <select name="year">
+            <option value="">All Years</option>
+
+            <option value="1"
+                {% if selected_year == '1' %}selected{% endif %}>
+                1st Year
+            </option>
+
+            <option value="2"
+                {% if selected_year == '2' %}selected{% endif %}>
+                2nd Year
+            </option>
+
+            <option value="3"
+                {% if selected_year == '3' %}selected{% endif %}>
+                3rd Year
+            </option>
+
+            <option value="4"
+                {% if selected_year == '4' %}selected{% endif %}>
+                4th Year
+            </option>
+        </select>
+
+        <!-- Search and Filter Button -->
+        <button type="submit">Search / Filter</button>
+
+        <!-- Clear Button -->
+        <a href="{% url 'student_list' %}">
+            <button type="button">Clear</button>
+        </a>
+
+    </form>
+
+    <br><br>
+
+    <!-- Student Table -->
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.roll_number }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.year }}</td>
+
+                <td>
+                    <!-- Edit Button -->
+                    <a href="{% url 'edit_student' student.id %}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <!-- Delete Button -->
+                    <a href="{% url 'delete_student' student.id %}">
+                        <button type="button">Delete</button>
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7" align="center">
+                    No students found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination Section -->
+    <br><br>
+
+    <div>
+
+        <!-- Previous Button -->
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&amp;q={{ query|urlencode }}&amp;department={{ selected_department|urlencode }}&amp;year={{ selected_year|urlencode }}">
+                <button type="button">Previous</button>
+            </a>
+        {% endif %}
+
+        <!-- Current Page Information -->
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        <!-- Next Button -->
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&amp;q={{ query|urlencode }}&amp;department={{ selected_department|urlencode }}&amp;year={{ selected_year|urlencode }}">
+                <button type="button">Next</button>
+            </a>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
